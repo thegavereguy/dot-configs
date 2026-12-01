@@ -42,7 +42,7 @@ return {
 			end)
 			pcall(function()
 				require("luasnip.loaders.from_lua").lazy_load({
-					paths = vim.fn.expand("~/.config/nvim/snippets/ft"),
+					paths = vim.fn.stdpath("config") .. "/snippets/ft",
 				})
 			end)
 		end,
