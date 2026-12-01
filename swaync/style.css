@@ -1,0 +1,108 @@
+/*
+ * swaync: gruvbox and flat, to match Waybar (#282828 background, #e07123
+ * accent, JetBrains Mono) and Hyprland (no rounding).
+ *
+ * Builds on swaync's own default stylesheet and mostly just overrides its
+ * variables, so new swaync versions keep working. The previous theme is in
+ * style.css.bak.
+ */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  /* gruvbox */
+  --gb-bg0-h: #1d2021;
+  --gb-bg0: #282828;
+  --gb-bg1: #3c3836;
+  --gb-bg2: #504945;
+  --gb-fg: #ebdbb2;
+  --gb-gray: #928374;
+  --gb-red: #fb4934;
+  --accent: #e07123; /* Waybar's orange */
+
+  /* swaync's variables */
+  --cc-bg: var(--gb-bg0);
+  --noti-border-color: var(--gb-bg2);
+  --noti-bg: 40, 40, 40; /* #282828 as "r, g, b": swaync adds --noti-bg-alpha */
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: var(--gb-bg0-h);
+  --noti-bg-hover: var(--gb-bg1);
+  --noti-bg-focus: var(--gb-bg1);
+  --noti-close-bg: var(--gb-bg1);
+  --noti-close-bg-hover: var(--gb-bg2);
+  --text-color: var(--gb-fg);
+  --text-color-disabled: var(--gb-gray);
+  --bg-selected: var(--accent);
+  --border-radius: 0;
+  --notification-shadow: none;
+  --font-size-summary: 14px;
+  --font-size-body: 13px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+}
+
+/* Square close button instead of a circle */
+.close-button {
+  border-radius: 0;
+}
+
+/* Summary in the accent colour (like Waybar's text), time-ago dimmed */
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  color: var(--accent);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: var(--gb-gray);
+  font-weight: normal;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar trough {
+  background: var(--gb-bg1);
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  background: var(--accent);
+}
+
+/* Critical notifications get a red frame */
+.notification-row .notification-background .notification.critical {
+  border: 2px solid var(--gb-red);
+}
+
+/* Control centre: framed in the accent colour */
+.control-center {
+  border: 2px solid var(--accent);
+}
+
+.widget-title > label {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Flat gruvbox buttons (Clear All, actions, toggles) */
+.widget-title > button,
+.widget-inhibitors > button,
+.widget-buttons-grid flowboxchild > button,
+.notification-row .notification-background .notification .notification-action > button {
+  background: var(--gb-bg1);
+  color: var(--gb-fg);
+  border: none;
+  box-shadow: none;
+}
+
+.widget-title > button:hover,
+.widget-inhibitors > button:hover,
+.widget-buttons-grid flowboxchild > button:hover,
+.notification-row .notification-background .notification .notification-action > button:hover {
+  background: var(--gb-bg2);
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: var(--accent);
+  color: var(--gb-bg0);
+}
