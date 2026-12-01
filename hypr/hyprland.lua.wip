@@ -6,7 +6,7 @@ local mainMod = "SUPER"
 -- MONITORS
 --------------------------------------------------------------------------------
 hl.monitor({
-	{ name = "eDP-1", resolution = "1920x1080@60", position = "0x0", scale = 1, mirror = true },
+	{ name = "eDP-1", resolution = "1920x1080@60", position = "0x0", scale = 1, mirror = true, output = "HDMI-A-1" },
 	{ name = "HDMI-A-1", resolution = "1920x1080@60", position = "1920x0", scale = 1 },
 })
 
