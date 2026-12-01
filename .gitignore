@@ -1,6 +1,21 @@
-*
-!hypr/*
-!nvim/*
-!saync/*
-!waybar/*
-!wofi/*
+# ~/.config holds far more than these dotfiles: ignore every top-level entry
+# (anchored with "/", so it doesn't reach inside the directories below)...
+/*
+
+# ...then re-include the ones this repo tracks. Re-including the directory
+# (trailing "/") makes every file under it visible, including new ones.
+!/.gitignore
+!/README.md
+!/hypr/
+!/kitty/
+!/lazygit/
+!/nvim/
+!/swaync/
+!/waybar/
+!/wofi/
+
+# Junk inside the tracked directories
+*.bak
+*.bak.*
+*.tar.gz
+/swaync/configSchema.json
