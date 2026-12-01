@@ -9,7 +9,7 @@ return {
 			dashboard = { enabled = true },
 			indent = { enabled = true },
 			input = { enabled = true },
-			picker = { enabled = true },
+			picker = { enabled = false }, -- Telescope is the picker
 			quickfile = { enabled = true },
 			scope = { enabled = true },
 			-- Disable image on nvim >= 0.12 if the treesitter runtime

@@ -6,14 +6,20 @@ return {
 			local dap = require("dap")
 			local dapui = require("dapui")
 
+			local mason_bin = vim.fn.stdpath("data") .. "/mason/bin/"
+
 			dap.adapters.codelldb = {
 				type = "server",
 				port = "${port}",
 				executable = {
-
-					command = "/home/enrico/.local/share/nvim/mason/bin/codelldb",
+					command = mason_bin .. "codelldb",
 					args = { "--port", "${port}" },
 				},
+			}
+			-- :MasonInstall debugpy
+			dap.adapters.debugpy = {
+				type = "executable",
+				command = mason_bin .. "debugpy-adapter",
 			}
 			dap.configurations.python = {
 				{
@@ -22,7 +28,11 @@ return {
 					name = "Launch file",
 					program = "${file}",
 					pythonPath = function()
-						return "/usr/bin/python"
+						local venv = os.getenv("VIRTUAL_ENV")
+						if venv then
+							return venv .. "/bin/python"
+						end
+						return vim.fn.exepath("python3")
 					end,
 				},
 			}
