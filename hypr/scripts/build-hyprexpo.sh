@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the hyprexpo workspace-overview plugin for the *running* Hyprland and
 # install it to ~/.local/lib/hyprland-plugins/hyprexpo.so (loaded by the
-# `plugin =` line in hyprland.conf).
+# hl.plugin.load line in hyprland.lua).
 #
 # Re-run after every Hyprland rebuild or upgrade, after logging back in.
 #
