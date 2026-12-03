@@ -2,11 +2,9 @@ local opts = { noremap = true, silent = true }
 
 -- Shorten function name
 local keymap = vim.api.nvim_set_keymap
-local autocommand = vim.api.nvim_create_autocmd
 
 vim.g.mapleader = ","
 vim.g.maplocalleader = ","
-vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
 -- Modes
 --   normal_mode = "n",
@@ -34,69 +32,54 @@ keymap("n", "<S-l>", ":bnext<CR>", opts)
 keymap("n", "<S-h>", ":bprevious<CR>", opts)
 
 -- Telescope
-keymap("n", "<leader>ff", ":Telescope find_files<CR>", opts)
-keymap("n", "<leader>lg", ":Telescope live_grep<CR>", opts)
-keymap("n", "<leader>b", ":Telescope buffers<CR>", opts)
+local function tb(picker, picker_opts)
+	return function()
+		require("telescope.builtin")[picker](picker_opts)
+	end
+end
+local function tmap(mode, lhs, fn, desc)
+	vim.keymap.set(mode, lhs, fn, { silent = true, desc = desc })
+end
+
+tmap("n", "<leader>ff", tb("find_files"), "Find files")
+tmap("n", "<leader>lg", function()
+	require("telescope").extensions.live_grep_args.live_grep_args()
+end, "Live grep (accepts rg flags)")
+tmap("n", "<leader>b", tb("buffers"), "Buffers")
+tmap("n", "<leader>fr", tb("resume"), "Resume last picker")
+tmap("n", "<leader>fo", tb("oldfiles"), "Recent files")
+tmap({ "n", "v" }, "<leader>fw", tb("grep_string"), "Grep word / selection")
+tmap("n", "<leader>/", tb("current_buffer_fuzzy_find"), "Search in buffer")
+tmap("n", "<leader>fh", tb("help_tags"), "Help tags")
+tmap("n", "<leader>fk", tb("keymaps"), "Keymaps")
+tmap("n", "<leader>fs", tb("lsp_document_symbols"), "Document symbols")
+tmap("n", "<leader>fS", tb("lsp_dynamic_workspace_symbols"), "Workspace symbols")
+tmap("n", "<leader>fF", tb("lsp_document_symbols", { symbols = { "function", "method" } }), "Functions in file")
+tmap("n", "<leader>fi", tb("lsp_implementations"), "Implementations")
+tmap("n", "<leader>fI", tb("lsp_incoming_calls"), "Incoming calls (callers)")
+tmap("n", "<leader>fO", tb("lsp_outgoing_calls"), "Outgoing calls (callees)")
+tmap("n", "<leader>fc", tb("command_history"), "Command history")
+tmap("n", "<leader>f\"", tb("registers"), "Registers")
+tmap("n", "<leader>fm", tb("marks"), "Marks")
+tmap("n", "<leader>fq", tb("quickfix"), "Quickfix list")
+tmap("n", "<leader>gs", tb("git_status"), "Git status")
+tmap("n", "<leader>gc", tb("git_bcommits"), "Git commits (this file)")
+tmap("n", "<leader>z", tb("spell_suggest"), "Spelling suggestions")
 
 -- Lazygit
 keymap("n", "<leader>G", ":LazyGit<CR>", opts)
 
--- Navigate tags
-keymap("n", "tt", ":tabnew ", { noremap = true })
-keymap("n", "tn", ":tabnext<CR>", opts)
-keymap("n", "tp", ":tabprevious<CR>", opts)
-keymap("n", "tc", ":tabclose<CR>", opts)
+-- Tabs (under <leader>T so the built-in t{char} motion keeps working)
+keymap("n", "<leader>Tt", ":tabnew ", { noremap = true })
+keymap("n", "<leader>Tn", ":tabnext<CR>", opts)
+keymap("n", "<leader>Tp", ":tabprevious<CR>", opts)
+keymap("n", "<leader>Tc", ":tabclose<CR>", opts)
 
 -- NvimTree
 keymap("n", "<C-N>", ":NvimTreeToggle<CR>", opts)
 
--- Navigator (LSP UI)
--- Mappings live here rather than in navigator's defaults, which would clash
--- with existing maps such as <C-k> and the <Space> no-op.
-local nav = function(module, method, arg)
-	return function()
-		local mod = require("navigator." .. module)
-		if arg ~= nil then
-			mod[method](arg)
-		else
-			mod[method]()
-		end
-	end
-end
-
-vim.keymap.set("n", "rn", nav("rename", "rename"), { silent = true, desc = "Rename symbol" })
-vim.keymap.set("n", "gi", nav("reference", "async_ref"), { silent = true, desc = "Finder (definitions + references)" })
--- Not navigator.codeAction: it sends vim.Diagnostic objects as the LSP
--- CodeActionContext, which servers reject (nvim 0.12 expects the raw LSP
--- diagnostics in `user_data.lsp`). Neovim builds a correct context itself.
-vim.keymap.set({ "n", "v" }, "ca", vim.lsp.buf.code_action, { silent = true, desc = "Code action" })
-vim.keymap.set("n", "gd", nav("definition", "definition_preview", 1000), { silent = true, desc = "Peek definition" })
-vim.keymap.set(
-	"n",
-	"gD",
-	nav("definition", "type_definition_preview", 1000),
-	{ silent = true, desc = "Peek type definition" }
-)
-vim.keymap.set("n", "<leader>gd", nav("definition", "definition"), { silent = true, desc = "Goto definition" })
-vim.keymap.set("n", "<leader>gD", vim.lsp.buf.type_definition, { silent = true, desc = "Goto type definition" })
-vim.keymap.set(
-	"n",
-	"<leader>sb",
-	nav("diagnostics", "show_buf_diagnostics"),
-	{ silent = true, desc = "Buffer diagnostics" }
-)
-vim.keymap.set(
-	"n",
-	"<leader>sw",
-	nav("diagnostics", "show_diagnostics"),
-	{ silent = true, desc = "Workspace diagnostics" }
-)
-vim.keymap.set("n", "K", nav("hover", "hover"), { silent = true, desc = "Hover documentation" })
-vim.keymap.set("n", "<leader>o", nav("symbols", "side_panel"), { silent = true, desc = "Outline (LSP symbols)" })
-
--- Floaterm
--- keymap("n", "<leader>d", ":lua require('floaterm').toggle()<CR>", opts)
--- keymap("t", "<leader>d", ":lua require('floaterm').toggle()<CR>", opts)
+-- Navigator (LSP UI): buffer-local maps live in lua/plugins/lsp.lua and are
+-- set when an LSP client attaches.
 
 -- CMakeTools
 keymap("n", "<leader>cmr", ":CMakeRun<CR>", opts)
@@ -104,24 +87,28 @@ keymap("n", "<leader>cmb", ":CMakeBuild<CR>", opts)
 keymap("n", "<leader>cmt", ":CMakeRunTest<CR>", opts)
 
 -- Toggleterm: numbered terminals
-local function term_map(lhs, fn, desc)
-	vim.keymap.set({ "n", "t" }, lhs, fn, { silent = true, desc = desc })
+-- Normal mode uses <leader>t…; terminal mode uses <C-\>… instead, so typing
+-- a comma (the leader) in a shell isn't delayed by a pending mapping.
+local function term_map(suffix, fn, desc)
+	vim.keymap.set("n", "<leader>t" .. suffix, fn, { silent = true, desc = desc })
+	vim.keymap.set("t", "<C-\\>" .. suffix, fn, { silent = true, desc = desc })
 end
 
 for i = 1, 9 do
-	term_map("<leader>t" .. i, function()
+	term_map(tostring(i), function()
 		require("terminals").open(i)
 	end, "Terminal " .. i .. ": open/toggle")
 end
-term_map("<leader>tn", function()
+term_map("n", function()
 	require("terminals").cycle(1)
 end, "Terminal: next")
-term_map("<leader>tp", function()
+term_map("p", function()
 	require("terminals").cycle(-1)
 end, "Terminal: previous")
-term_map("<leader>tN", function()
+term_map("N", function()
 	require("terminals").new()
 end, "Terminal: new")
-term_map("<leader>tl", function()
+term_map("l", function()
 	require("terminals").picker()
 end, "Terminal: list")
+vim.keymap.set("t", "<C-\\>d", "<cmd>ToggleTerm<CR>", { silent = true, desc = "Toggle terminal" })

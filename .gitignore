@@ -1,6 +1,34 @@
-*
-!hypr/*
-!nvim/*
-!saync/*
-!waybar/*
-!wofi/*
+# ~/.config holds far more than these dotfiles: ignore every top-level entry
+# (anchored with "/", so it doesn't reach inside the directories below)...
+/*
+
+# ...then re-include the ones this repo tracks. Re-including the directory
+# (trailing "/") makes every file under it visible, including new ones.
+!/.gitignore
+!/README.md
+!/hypr/
+!/kitty/
+!/lazygit/
+!/nvim/
+!/swaync/
+!/waybar/
+!/wofi/
+!/gtk-3.0/
+!/gtk-4.0/
+!/color-schemes/
+
+# Only the hand-written GTK files: KDE generates the rest of these directories
+# (colors.css, settings.ini, window_decorations.css, assets/) and bookmarks is
+# the file chooser's.
+/gtk-3.0/*
+/gtk-4.0/*
+!/gtk-3.0/gtk.css
+!/gtk-3.0/gruvbox.css
+!/gtk-4.0/gtk.css
+!/gtk-4.0/gruvbox.css
+
+# Junk inside the tracked directories
+*.bak
+*.bak.*
+*.tar.gz
+/swaync/configSchema.json

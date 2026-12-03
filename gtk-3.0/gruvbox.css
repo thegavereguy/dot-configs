@@ -1,0 +1,145 @@
+/*
+ * GTK: gruvbox, to match Waybar (#282828 background, #e07123 accent), swaync,
+ * wofi and kitty.
+ *
+ * The Breeze GTK theme takes every colour from the *_breeze named colours, so
+ * redefining them here recolours the whole theme. KDE writes its own values to
+ * colors.css (and rewrites that file whenever the Plasma colour scheme
+ * changes); gtk.css imports this file after it, so these win either way.
+ *
+ * GTK4 imports this file too, from ../gtk-4.0/gruvbox.css, and adds
+ * libadwaita's colours there.
+ */
+
+/* gruvbox */
+@define-color gruvbox_bg0_h #1d2021;
+@define-color gruvbox_bg0 #282828;
+@define-color gruvbox_bg0_s #32302f;
+@define-color gruvbox_bg1 #3c3836;
+@define-color gruvbox_bg2 #504945;
+@define-color gruvbox_fg #ebdbb2;
+@define-color gruvbox_gray #928374;
+@define-color gruvbox_red #fb4934;
+@define-color gruvbox_green #b8bb26;
+@define-color gruvbox_yellow #fabd2f;
+@define-color gruvbox_blue #83a598;
+@define-color gruvbox_purple #d3869b;
+@define-color gruvbox_accent #e07123; /* Waybar's orange */
+
+/*
+ * Layers, darkest first: views (lists, text fields) on bg0_h, windows on bg0,
+ * title bars on bg0_s, buttons and tooltips on bg1, borders in bg2.
+ */
+
+/* Windows and views */
+@define-color theme_bg_color_breeze @gruvbox_bg0;
+@define-color theme_fg_color_breeze @gruvbox_fg;
+@define-color theme_base_color_breeze @gruvbox_bg0_h;
+@define-color theme_text_color_breeze @gruvbox_fg;
+@define-color content_view_bg_breeze @gruvbox_bg0_h;
+
+/* The same in unfocused windows */
+@define-color theme_unfocused_bg_color_breeze @gruvbox_bg0;
+@define-color theme_unfocused_fg_color_breeze @gruvbox_fg;
+@define-color theme_unfocused_base_color_breeze @gruvbox_bg0_h;
+@define-color theme_unfocused_text_color_breeze @gruvbox_fg;
+@define-color theme_unfocused_view_bg_color_breeze @gruvbox_bg0_h;
+@define-color theme_unfocused_view_text_color_breeze @gruvbox_gray;
+
+/*
+ * Selection: accent block with dark text, like wofi's selected entry. In an
+ * unfocused window it turns neutral, so only the focused window shows orange.
+ */
+@define-color theme_selected_bg_color_breeze @gruvbox_accent;
+@define-color theme_selected_fg_color_breeze @gruvbox_bg0;
+@define-color theme_hovering_selected_bg_color_breeze @gruvbox_accent;
+@define-color theme_view_hover_decoration_color_breeze @gruvbox_accent;
+@define-color theme_view_active_decoration_color_breeze @gruvbox_accent;
+@define-color theme_unfocused_selected_bg_color_breeze @gruvbox_bg2;
+@define-color theme_unfocused_selected_bg_color_alt_breeze @gruvbox_bg2;
+@define-color theme_unfocused_selected_fg_color_breeze @gruvbox_fg;
+
+/* Disabled widgets: gray text, like swaync's disabled text */
+@define-color insensitive_bg_color_breeze @gruvbox_bg0;
+@define-color insensitive_fg_color_breeze @gruvbox_gray;
+@define-color insensitive_base_color_breeze @gruvbox_bg0_h;
+@define-color insensitive_base_fg_color_breeze @gruvbox_gray;
+@define-color insensitive_selected_bg_color_breeze @gruvbox_bg1;
+@define-color insensitive_selected_fg_color_breeze @gruvbox_gray;
+@define-color insensitive_unfocused_bg_color_breeze @gruvbox_bg0;
+@define-color insensitive_unfocused_fg_color_breeze @gruvbox_gray;
+@define-color insensitive_unfocused_selected_bg_color_breeze @gruvbox_bg1;
+@define-color insensitive_unfocused_selected_fg_color_breeze @gruvbox_gray;
+
+/* Borders */
+@define-color borders_breeze @gruvbox_bg2;
+@define-color unfocused_borders_breeze @gruvbox_bg2;
+@define-color insensitive_borders_breeze @gruvbox_bg1;
+@define-color unfocused_insensitive_borders_breeze @gruvbox_bg1;
+
+/*
+ * Buttons: flat bg1, accent outline on hover and focus. "active" is the text
+ * on accent-coloured backgrounds (pressed buttons, hovered menu items).
+ */
+@define-color theme_button_background_normal_breeze @gruvbox_bg1;
+@define-color theme_button_background_backdrop_breeze @gruvbox_bg1;
+@define-color theme_button_background_insensitive_breeze @gruvbox_bg0;
+@define-color theme_button_background_backdrop_insensitive_breeze @gruvbox_bg0;
+@define-color theme_button_foreground_normal_breeze @gruvbox_fg;
+@define-color theme_button_foreground_backdrop_breeze @gruvbox_fg;
+@define-color theme_button_foreground_insensitive_breeze @gruvbox_gray;
+@define-color theme_button_foreground_backdrop_insensitive_breeze @gruvbox_gray;
+@define-color theme_button_foreground_active_breeze @gruvbox_bg0;
+@define-color theme_button_foreground_active_backdrop_breeze @gruvbox_bg0;
+@define-color theme_button_foreground_active_insensitive_breeze @gruvbox_gray;
+@define-color theme_button_foreground_active_backdrop_insensitive_breeze @gruvbox_gray;
+@define-color theme_button_decoration_hover_breeze @gruvbox_accent;
+@define-color theme_button_decoration_hover_backdrop_breeze @gruvbox_accent;
+@define-color theme_button_decoration_focus_breeze @gruvbox_accent;
+@define-color theme_button_decoration_focus_backdrop_breeze @gruvbox_accent;
+@define-color theme_button_decoration_hover_insensitive_breeze rgba(224, 113, 35, 0.35);
+@define-color theme_button_decoration_hover_backdrop_insensitive_breeze rgba(224, 113, 35, 0.35);
+@define-color theme_button_decoration_focus_insensitive_breeze rgba(224, 113, 35, 0.35);
+@define-color theme_button_decoration_focus_backdrop_insensitive_breeze rgba(224, 113, 35, 0.35);
+
+/* Title bars, header bars and menu bars: bg0_s, window colour when unfocused */
+@define-color theme_titlebar_background_breeze @gruvbox_bg0_s;
+@define-color theme_titlebar_background_light_breeze @gruvbox_bg0_s;
+@define-color theme_titlebar_background_backdrop_breeze @gruvbox_bg0;
+@define-color theme_titlebar_foreground_breeze @gruvbox_fg;
+@define-color theme_titlebar_foreground_backdrop_breeze @gruvbox_gray;
+@define-color theme_titlebar_foreground_insensitive_breeze @gruvbox_gray;
+@define-color theme_titlebar_foreground_insensitive_backdrop_breeze @gruvbox_gray;
+@define-color theme_header_background_breeze @gruvbox_bg0_s;
+@define-color theme_header_background_light_breeze @gruvbox_bg0_s;
+@define-color theme_header_background_backdrop_breeze @gruvbox_bg0;
+@define-color theme_header_foreground_breeze @gruvbox_fg;
+@define-color theme_header_foreground_backdrop_breeze @gruvbox_gray;
+@define-color theme_header_foreground_insensitive_breeze @gruvbox_gray;
+@define-color theme_header_foreground_insensitive_backdrop_breeze @gruvbox_gray;
+
+/* Tooltips */
+@define-color tooltip_background_breeze @gruvbox_bg1;
+@define-color tooltip_border_breeze @gruvbox_bg2;
+@define-color tooltip_text_breeze @gruvbox_fg;
+
+/* Links */
+@define-color link_color_breeze @gruvbox_blue;
+@define-color link_visited_color_breeze @gruvbox_purple;
+
+/*
+ * Status colours. Warnings are yellow rather than Breeze's orange, which would
+ * look like the accent.
+ */
+@define-color error_color_breeze @gruvbox_red;
+@define-color error_color_backdrop_breeze @gruvbox_red;
+@define-color error_color_insensitive_breeze rgba(251, 73, 52, 0.35);
+@define-color error_color_insensitive_backdrop_breeze rgba(251, 73, 52, 0.35);
+@define-color warning_color_breeze @gruvbox_yellow;
+@define-color warning_color_backdrop_breeze @gruvbox_yellow;
+@define-color warning_color_insensitive_breeze rgba(250, 189, 47, 0.35);
+@define-color warning_color_insensitive_backdrop_breeze rgba(250, 189, 47, 0.35);
+@define-color success_color_breeze @gruvbox_green;
+@define-color success_color_backdrop_breeze @gruvbox_green;
+@define-color success_color_insensitive_breeze rgba(184, 187, 38, 0.35);
+@define-color success_color_insensitive_backdrop_breeze rgba(184, 187, 38, 0.35);

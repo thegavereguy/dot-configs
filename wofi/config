@@ -1,0 +1,15 @@
+# wofi: the look is in style.css, which wofi loads from this folder.
+# Options are wofi(1)'s flags in snake case; the full list is in wofi(5).
+
+# A compact centred box instead of the default 50% x 40% of the screen
+width=600
+height=400
+location=center
+
+# App icons next to the names, sized to sit with the 13px text
+allow_images=true
+image_size=24
+
+# Flat: no scrollbar, and a placeholder that isn't the mode name ("drun")
+hide_scroll=true
+prompt=Search
