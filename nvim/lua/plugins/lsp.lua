@@ -116,6 +116,14 @@ return {
 					},
 				},
 			})
+			local clients = require("navigator.lspclient.clients")
+			local on_filetype = clients.on_filetype
+			clients.on_filetype = function()
+				if vim.bo.buftype ~= "" then
+					return
+				end
+				return on_filetype()
+			end
 		end,
 	},
 	{ "folke/trouble.nvim", opts = {} },
