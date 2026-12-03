@@ -1,0 +1,72 @@
+/*
+ * GTK4: the gruvbox palette and Breeze colours are shared with GTK3, in
+ * ../gtk-3.0/gruvbox.css. This file adds libadwaita's named colours, so GNOME
+ * apps match the Breeze ones, layer for layer.
+ *
+ * libadwaita picks its light or dark variant from the system colour scheme,
+ * and derives some colours (e.g. accent text) from it, so keep that on dark:
+ *   gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+ */
+@import url("../gtk-3.0/gruvbox.css");
+
+/* Darker gruvbox shades, as backgrounds behind light or dark text */
+@define-color gruvbox_red_dim #cc241d;
+@define-color gruvbox_green_dim #98971a;
+@define-color gruvbox_yellow_dim #d79921;
+
+/*
+ * Accent, and the status colours. libadwaita works out the matching text
+ * colours (accent_color, error_color, ...) from these backgrounds itself.
+ */
+@define-color accent_bg_color @gruvbox_accent;
+@define-color accent_fg_color @gruvbox_bg0;
+@define-color destructive_bg_color @gruvbox_red_dim;
+@define-color destructive_fg_color @gruvbox_fg;
+@define-color error_bg_color @gruvbox_red_dim;
+@define-color error_fg_color @gruvbox_fg;
+@define-color warning_bg_color @gruvbox_yellow_dim;
+@define-color warning_fg_color @gruvbox_bg0;
+@define-color success_bg_color @gruvbox_green_dim;
+@define-color success_fg_color @gruvbox_bg0;
+
+/* Windows and views */
+@define-color window_bg_color @gruvbox_bg0;
+@define-color window_fg_color @gruvbox_fg;
+@define-color view_bg_color @gruvbox_bg0_h;
+@define-color view_fg_color @gruvbox_fg;
+
+/* Header bars and sidebars: bg0_s, window colour when unfocused */
+@define-color headerbar_bg_color @gruvbox_bg0_s;
+@define-color headerbar_fg_color @gruvbox_fg;
+@define-color headerbar_border_color @gruvbox_fg;
+@define-color headerbar_backdrop_color @gruvbox_bg0;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.9);
+@define-color sidebar_bg_color @gruvbox_bg0_s;
+@define-color sidebar_fg_color @gruvbox_fg;
+@define-color sidebar_backdrop_color @gruvbox_bg0;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color sidebar_border_color rgba(0, 0, 0, 0.36);
+@define-color secondary_sidebar_bg_color @gruvbox_bg0;
+@define-color secondary_sidebar_fg_color @gruvbox_fg;
+@define-color secondary_sidebar_backdrop_color @gruvbox_bg0;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color secondary_sidebar_border_color rgba(0, 0, 0, 0.36);
+
+/* Cards (boxed lists): a light wash, so they show on bg0 and bg0_s alike */
+@define-color card_bg_color rgba(235, 219, 178, 0.06);
+@define-color card_fg_color @gruvbox_fg;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+
+/* Dialogs and popovers (menus) */
+@define-color dialog_bg_color @gruvbox_bg0_s;
+@define-color dialog_fg_color @gruvbox_fg;
+@define-color popover_bg_color @gruvbox_bg1;
+@define-color popover_fg_color @gruvbox_fg;
+@define-color popover_shade_color rgba(0, 0, 0, 0.25);
+
+/* Miscellaneous */
+@define-color thumbnail_bg_color @gruvbox_bg1;
+@define-color thumbnail_fg_color @gruvbox_fg;
+@define-color shade_color rgba(0, 0, 0, 0.25);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);

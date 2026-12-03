@@ -13,6 +13,18 @@
 !/swaync/
 !/waybar/
 !/wofi/
+!/gtk-3.0/
+!/gtk-4.0/
+
+# Only the hand-written GTK files: KDE generates the rest of these directories
+# (colors.css, settings.ini, window_decorations.css, assets/) and bookmarks is
+# the file chooser's.
+/gtk-3.0/*
+/gtk-4.0/*
+!/gtk-3.0/gtk.css
+!/gtk-3.0/gruvbox.css
+!/gtk-4.0/gtk.css
+!/gtk-4.0/gruvbox.css
 
 # Junk inside the tracked directories
 *.bak
