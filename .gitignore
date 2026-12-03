@@ -15,6 +15,7 @@
 !/wofi/
 !/gtk-3.0/
 !/gtk-4.0/
+!/color-schemes/
 
 # Only the hand-written GTK files: KDE generates the rest of these directories
 # (colors.css, settings.ini, window_decorations.css, assets/) and bookmarks is
