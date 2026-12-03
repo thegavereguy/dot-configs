@@ -4,6 +4,7 @@ return {
 	opts = {
 		spec = {
 			{ "<leader>a", group = "agents" },
+			{ "<leader>h", group = "git hunks" },
 		},
 	},
 	keys = {

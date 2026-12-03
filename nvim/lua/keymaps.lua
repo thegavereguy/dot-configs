@@ -69,6 +69,25 @@ tmap("n", "<leader>z", tb("spell_suggest"), "Spelling suggestions")
 -- Lazygit
 keymap("n", "<leader>G", ":LazyGit<CR>", opts)
 
+-- Quickfix: step through entries, wrapping around at either end
+-- (Alt instead of ]q / [q; used to review the hunks from <leader>hq).
+local function qf_step(cmd, wrap)
+	return function()
+		-- Not on the current entry yet (e.g. a fresh list): go there first,
+		-- so the first step doesn't skip entry 1.
+		local item = vim.fn.getqflist()[vim.fn.getqflist({ idx = 0 }).idx]
+		if item and (item.bufnr ~= vim.api.nvim_get_current_buf() or item.lnum ~= vim.fn.line(".")) then
+			pcall(vim.cmd, "cc")
+			return
+		end
+		if not pcall(vim.cmd, cmd) then
+			pcall(vim.cmd, wrap)
+		end
+	end
+end
+vim.keymap.set("n", "<M-j>", qf_step("cnext", "cfirst"), { silent = true, desc = "Quickfix: next" })
+vim.keymap.set("n", "<M-k>", qf_step("cprevious", "clast"), { silent = true, desc = "Quickfix: previous" })
+
 -- Tabs (under <leader>T so the built-in t{char} motion keeps working)
 keymap("n", "<leader>Tt", ":tabnew ", { noremap = true })
 keymap("n", "<leader>Tn", ":tabnext<CR>", opts)
