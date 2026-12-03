@@ -1,0 +1,135 @@
+/*
+ * wofi: gruvbox and flat, to match Waybar (#282828 background, #e07123
+ * accent, JetBrains Mono), swaync and Hyprland (no rounding).
+ *
+ * wofi is GTK3, which has no CSS variables, so the palette is @define-color.
+ * IDs are used throughout so they beat the GTK theme's (Breeze) own rules.
+ * The selectors wofi provides are listed in wofi(5), under CSS SELECTORS.
+ */
+
+/* gruvbox */
+@define-color bg0 #282828;
+@define-color bg1 #3c3836;
+@define-color fg #ebdbb2;
+@define-color gray #928374;
+@define-color accent #e07123; /* Waybar's orange */
+
+* {
+	font-family: "JetBrainsMono Nerd Font", monospace;
+	font-weight: bold;
+	font-size: 13px;
+}
+
+/* Framed in the accent colour, like swaync's control centre */
+#window {
+	background-color: @bg0;
+	border: 2px solid @accent;
+	border-radius: 0;
+}
+
+/*
+ * No padding on #window or #outer-box: wofi gives Hyprland a surface of
+ * exactly the search bar plus the list (width x height from the config), and
+ * re-sends that size on every keystroke. Anything around them makes GTK's window
+ * bigger than that, so it shrinks and grows back as you type. The spacing goes
+ * on the search bar's margin and inside the list instead, which wofi includes in
+ * its sizing. The border is drawn over the window's edge, not added to it.
+ */
+
+/* Search bar: flat, underlined like Waybar's active workspace */
+#input {
+	background-color: @bg1;
+	background-image: none;
+	color: @fg;
+	caret-color: @accent;
+	border: none;
+	border-radius: 0;
+	box-shadow: inset 0 -3px @accent;
+	outline: none;
+	padding: 5px 7px;
+	margin: 6px;
+}
+
+#input image {
+	color: @gray;
+}
+
+#input selection {
+	background-color: @accent;
+	color: @bg0;
+}
+
+/* Results */
+#scroll,
+#inner-box {
+	background-color: transparent;
+}
+
+/*
+ * Rows run the full width, under the border, with no side padding. A name wider
+ * than the window (OpenJDK's jconsole entry is 82 characters) widens every row
+ * and gets clipped on the right, and line_wrap doesn't help with wofi's vertical
+ * list. With inset rows, the selected row's right edge would jump each time that
+ * entry dropped out of the results or came back while typing.
+ */
+#inner-box {
+	padding: 0 0 6px 0;
+}
+
+/* No fade at the top/bottom edge of the list */
+#scroll undershoot,
+#scroll overshoot {
+	background: none;
+}
+
+#entry {
+	padding: 5px 7px;
+	border-radius: 0;
+	outline: none;
+}
+
+#entry:hover {
+	background-color: @bg1;
+}
+
+#text {
+	color: @fg;
+}
+
+#img {
+	margin-right: 8px;
+}
+
+/* Selection: accent block with dark text, like swaync's active toggles */
+#entry:selected {
+	background-color: @accent;
+}
+
+#entry:selected #text {
+	color: @bg0;
+}
+
+/*
+ * Entries with several actions (e.g. a browser's "New Private Window") get an
+ * expander arrow in front of the icon. Give it a fixed width and leave the same
+ * gutter on single-action entries, so every icon lines up.
+ */
+#entry arrow {
+	color: @gray;
+	min-width: 12px;
+	min-height: 12px;
+	margin: 0 2px 0 0;
+	padding: 0;
+}
+
+#entry > .entry {
+	padding-left: 14px;
+}
+
+#entry:selected arrow {
+	color: @bg0;
+}
+
+#expander-box {
+	padding-left: 16px;
+}
