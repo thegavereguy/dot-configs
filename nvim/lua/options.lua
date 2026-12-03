@@ -6,7 +6,7 @@ Options.hidden = true
 Options.tabstop = 2
 Options.shiftwidth = 2
 Options.cmdheight = 1
--- Options.updatetime = 300
+Options.updatetime = 250 -- CursorHold fires sooner (used by the checktime autocmd below)
 Options.completeopt = { "menuone", "noinsert", "noselect" }
 Options.showmode = false -- hides the current mode from the bar
 Options.termguicolors = true
@@ -32,6 +32,20 @@ end
 -- autocommands
 -- Da problemi con cmaketools, notifica persistente dopo esecuzione
 -- vim.notify = require("notify")
+
+-- Reload buffers changed on disk by agents (Claude Code, opencode, …).
+-- 'autoread' is on by default; it only takes effect when something runs
+-- :checktime. After a reload, `u` restores the previous version
+-- ('undoreload' keeps it for files under 10k lines).
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermLeave", "TermClose", "CursorHold" }, {
+	group = vim.api.nvim_create_augroup("agent_checktime", { clear = true }),
+	callback = function()
+		-- :checktime is not allowed in the command-line window (E11).
+		if vim.fn.getcmdwintype() == "" then
+			vim.cmd("checktime")
+		end
+	end,
+})
 
 vim.api.nvim_create_autocmd("BufWritePre", {
 	pattern = "*",

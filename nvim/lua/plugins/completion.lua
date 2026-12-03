@@ -4,7 +4,6 @@ return {
 	dependencies = {
 		"rafamadriz/friendly-snippets",
 		{ "L3MON4D3/LuaSnip", version = "v2.*" },
-		"fang2hou/blink-copilot",
 	},
 
 	version = "1.*",
@@ -50,18 +49,10 @@ return {
 		},
 
 		sources = {
-			default = { "copilot", "lsp", "path", "snippets" },
+			default = { "lsp", "path", "snippets" },
 			-- LaTeX: also pull words from the current buffer while writing prose.
 			per_filetype = {
-				tex = { "copilot", "lsp", "path", "buffer", "snippets" },
-			},
-			providers = {
-				copilot = {
-					name = "copilot",
-					module = "blink-copilot",
-					score_offset = 100,
-					async = true,
-				},
+				tex = { "lsp", "path", "buffer", "snippets" },
 			},
 		},
 
