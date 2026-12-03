@@ -6,12 +6,10 @@
 # Selection is an accent block with dark text, so text on the Selection set
 # uses gruvbox's dark "faded" colours.
 #
-# KDE only looks for schemes in ~/.local/share/color-schemes, so link it there,
-# then apply it (this writes the colours into kdeglobals):
-#   ln -s ~/.config/color-schemes/Gruvbox.colors ~/.local/share/color-schemes/
-#   plasma-apply-colorscheme Gruvbox
+# KDE only looks for schemes in ~/.local/share/color-schemes: apply.sh links it
+# there and writes it into kdeglobals. Re-run it after editing this file.
 # Outside Plasma, KDE apps only follow kdeglobals with QT_QPA_PLATFORMTHEME=kde
-# (set in hypr/hyprland.conf and hypr/hyprland.lua).
+# (set in hypr/hyprland.lua).
 
 [ColorEffects:Disabled]
 Color=56,56,56

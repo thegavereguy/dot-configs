@@ -5,7 +5,7 @@
  *
  * libadwaita picks its light or dark variant from the system colour scheme,
  * and derives some colours (e.g. accent text) from it, so keep that on dark:
- *   gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+ * ../color-schemes/apply.sh sets it.
  */
 @import url("../gtk-3.0/gruvbox.css");
 
